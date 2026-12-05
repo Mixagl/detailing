@@ -51,22 +51,28 @@ export default function Services() {
         </h2>
 
         <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <div
-              key={service.title}
-              className="group flex flex-col bg-surface-alt p-8 transition-colors hover:bg-surface md:p-10"
-            >
-              <span className="text-xs font-medium text-ink-muted">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">
-                {service.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                {service.description}
-              </p>
-            </div>
-          ))}
+          {services.map((service, index) => {
+            const isLast = index === services.length - 1;
+
+            return (
+              <div
+                key={service.title}
+                className={`group flex flex-col bg-surface-alt p-8 transition-colors hover:bg-surface md:p-10 ${
+                  isLast ? "sm:col-span-2 lg:col-span-3" : ""
+                }`}
+              >
+                <span className="text-xs font-medium text-ink-muted">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  {service.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
