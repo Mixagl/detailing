@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className={`${inter.className}`}>
-      <body className="flex min-h-screen flex-col bg-black text-white">
+      <body className="flex min-h-screen flex-col bg-surface text-ink">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
